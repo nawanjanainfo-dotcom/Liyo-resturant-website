@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Reservations | LIYO Restaurant</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#d4af37',
+                        dark: '#0d0d0d',
+                        darker: '#050505',
+                        darkcard: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-gray-300 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="font-serif text-2xl font-bold tracking-widest text-gold italic">LIYO</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="menu.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Menu</a>
+                        <a href="contact.html"
+                            class="text-gold bg-gold/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        <a href="admin-login.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors"><i
+                                class="fa-solid fa-lock text-xs mr-1"></i> Admin</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gold focus:outline-none"
+                        aria-controls="mobile-menu" aria-expanded="false"
+                        onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-darker border-b border-gold/20" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="menu.html" class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Menu</a>
+                <a href="contact.html" class="text-gold block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="admin-login.html"
+                    class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop"
+                class="w-full h-full object-cover opacity-20" alt="Restaurant Ambiance">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 slide-up pt-16">
+            <h1 class="text-4xl md:text-6xl font-serif text-white mb-6"><span class="text-gold italic">Reach</span> Out
+                to Us</h1>
+            <p class="text-xl text-gray-400 font-light max-w-2xl mx-auto">Make a reservation or inquire about private
+                dining options.</p>
+        </div>
+    </div>
+
+    <!-- Contact Content -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 -mt-20 relative z-20">
+        <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-darkcard rounded-xl p-8 lg:p-12 border border-gold/10 shadow-2xl">
+
+            <!-- Contact Info -->
+            <div class="space-y-12">
+                <div>
+                    <h2 class="text-3xl font-serif text-white mb-8 border-b border-white/5 pb-4">Contact Information
+                    </h2>
+                    <ul class="space-y-6 text-gray-400 font-light">
+                        <li class="flex items-start group">
+                            <div
+                                class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center mr-6 group-hover:bg-gold/10 transition-colors">
+                                <i class="fa-solid fa-location-dot text-gold text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg mb-1">Our Location</h4>
+                                <p>123 Luxury Avenue,<br>Beverly Hills, CA 90210,<br>United States</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start group">
+                            <div
+                                class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center mr-6 group-hover:bg-gold/10 transition-colors">
+                                <i class="fa-solid fa-phone text-gold text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg mb-1">Phone Number</h4>
+                                <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start group">
+                            <div
+                                class="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center mr-6 group-hover:bg-gold/10 transition-colors">
+                                <i class="fa-solid fa-envelope text-gold text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-lg mb-1">Email Address</h4>
+                                <p>reservations@liyorestaurant.com<br>events@liyorestaurant.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-serif text-white mb-6">Operating Hours</h2>
+                    <div class="bg-darker p-6 rounded-lg border border-white/5 space-y-4 text-sm font-light">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <span class="text-gray-300">Mon - Thu</span>
+                            <span class="text-gold">5:00 PM - 11:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <span class="text-gray-300">Fri - Sat</span>
+                            <span class="text-gold">5:00 PM - 1:00 AM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300">Sunday</span>
+                            <span class="text-gold">4:00 PM - 10:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inquiry Form -->
+            <div id="reservation" class="bg-darker p-8 rounded-lg border border-gold/20 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full blur-3xl"></div>
+
+                <h2 class="text-3xl font-serif text-white mb-2">Book a Table</h2>
+                <p class="text-gray-400 text-sm font-light mb-8">For parties of 6 or more, please call us directly.</p>
+
+                <form id="contact-form"
+                    onsubmit="event.preventDefault(); alert('Inquiry sent successfully. We will confirm your reservation via email.'); this.reset();"
+                    class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Full Name</label>
+                            <input type="text" required
+                                class="w-full bg-transparent border-b border-gray-700 focus:border-gold py-3 text-white placeholder-gray-600 focus:outline-none transition-colors"
+                                placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Email</label>
+                            <input type="email" required
+                                class="w-full bg-transparent border-b border-gray-700 focus:border-gold py-3 text-white placeholder-gray-600 focus:outline-none transition-colors"
+                                placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Date</label>
+                            <input type="date" required
+                                class="w-full bg-transparent border-b border-gray-700 focus:border-gold py-3 text-gray-300 focus:outline-none transition-colors"
+                                style="color-scheme: dark;">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Guests</label>
+                            <select
+                                class="w-full bg-transparent border-b border-gray-700 focus:border-gold py-3 text-gray-300 focus:outline-none transition-colors appearance-none"
+                                required>
+                                <option value="" disabled selected>Number of people</option>
+                                <option class="bg-dark text-white" value="1">1 Person</option>
+                                <option class="bg-dark text-white" value="2">2 People</option>
+                                <option class="bg-dark text-white" value="3">3 People</option>
+                                <option class="bg-dark text-white" value="4">4 People</option>
+                                <option class="bg-dark text-white" value="5">5 People</option>
+                                <option class="bg-dark text-white" value="6+">6+ People</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Special Requests
+                            (Optional)</label>
+                        <textarea rows="4"
+                            class="w-full bg-transparent border-b border-gray-700 focus:border-gold py-3 text-white placeholder-gray-600 focus:outline-none transition-colors resize-none"
+                            placeholder="Allergies, anniversaries, etc."></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full btn-primary py-4 rounded text-sm uppercase tracking-widest mt-4">Send Reservation
+                        Request</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-16 pb-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            <p>&copy; 2026 LIYO Restaurant. All rights reserved.</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-twitter text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94788845041?text=Hi%20LIYO%20Restaurant,%20I%20would%20like%20to%20place%20an%20order."
+        target="_blank"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#1ebe57] transition-all duration-300 z-50 hover:scale-110 hover:shadow-[#25D366]/40">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="assets/js/db.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LIYO Seller Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#d4af37',
+                        dark: '#0d0d0d',
+                        darker: '#050505',
+                        darkcard: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+
+        // Auth Check
+        if (sessionStorage.getItem('liyo_admin_auth') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+    </script>
+</head>
+
+<body class="bg-darker text-gray-300 antialiased overflow-x-hidden flex h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-dark border-r border-gold/10 hidden md:flex flex-col h-full sticky top-0">
+        <div class="h-20 flex items-center justify-center border-b border-gold/10">
+            <h1 class="font-serif text-2xl font-bold tracking-widest text-gold italic">LIYO admin</h1>
+        </div>
+
+        <nav class="flex-grow py-8 px-4 space-y-2">
+            <a href="#dashboard" onclick="switchTab('dashboard')"
+                class="nav-btn active flex items-center px-4 py-3 text-gold bg-gold/5 border-l-2 border-gold rounded-r transition-colors">
+                <i class="fa-solid fa-chart-line w-6"></i> Dashboard
+            </a>
+            <a href="#orders" onclick="switchTab('orders')"
+                class="nav-btn flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent hover:border-white/20 rounded-r transition-colors">
+                <i class="fa-solid fa-bell-concierge w-6"></i> Orders
+            </a>
+            <a href="#inventory" onclick="switchTab('inventory')"
+                class="nav-btn flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent hover:border-white/20 rounded-r transition-colors">
+                <i class="fa-solid fa-book-open w-6"></i> Menu / Inventory
+            </a>
+            <a href="#events" onclick="switchTab('events')"
+                class="nav-btn flex items-center px-4 py-3 text-gray-400 hover:text-white hover:bg-white/5 border-l-2 border-transparent hover:border-white/20 rounded-r transition-colors">
+                <i class="fa-solid fa-calendar-days w-6"></i> Manage Events
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gold/10">
+            <button onclick="logout()"
+                class="w-full flex items-center px-4 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded transition-colors">
+                <i class="fa-solid fa-right-from-bracket w-6"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+
+        <!-- Top bar mobile -->
+        <header class="h-20 bg-dark border-b border-gold/10 flex items-center justify-between px-6 md:justify-end">
+            <div class="md:hidden">
+                <h1 class="font-serif text-xl font-bold tracking-widest text-gold italic">LIYO admin</h1>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm text-white">Manager</p>
+                    <p class="text-xs text-green-400"><i class="fa-solid fa-circle text-[8px] mr-1"></i>Online</p>
+                </div>
+                <div
+                    class="w-10 h-10 rounded-full bg-darkcard border border-gold/30 flex items-center justify-center overflow-hidden">
+                    <i class="fa-solid fa-user-tie text-gold"></i>
+                </div>
+                <button onclick="logout()" class="md:hidden text-red-400 hover:text-red-300">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-10 slide-up" id="main-content">
+
+            <!-- Dashboard Tab -->
+            <div id="tab-dashboard" class="tab-pane">
+                <h2 class="text-3xl font-serif text-white mb-8">Sales Summary</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <div
+                        class="bg-darkcard p-6 rounded-xl border border-gold/20 shadow-lg relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 top-0 w-24 h-24 bg-gold/5 rounded-bl-full group-hover:scale-110 transition-transform">
+                        </div>
+                        <p class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Total Daily Sales</p>
+                        <h3 class="text-4xl font-serif text-gold" id="stat-sales">Rs. 0.00</h3>
+                        <p class="text-xs text-green-400 mt-2"><i class="fa-solid fa-arrow-trend-up mr-1"></i> Today</p>
+                    </div>
+
+                    <div
+                        class="bg-darkcard p-6 rounded-xl border border-gold/20 shadow-lg relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 top-0 w-24 h-24 bg-gold/5 rounded-bl-full group-hover:scale-110 transition-transform">
+                        </div>
+                        <p class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Total Orders</p>
+                        <h3 class="text-4xl font-serif text-white" id="stat-orders">0</h3>
+                        <p class="text-xs text-blue-400 mt-2"><i class="fa-solid fa-receipt mr-1"></i> Active &
+                            Completed</p>
+                    </div>
+
+                    <div
+                        class="bg-darkcard p-6 rounded-xl border border-gold/20 shadow-lg relative overflow-hidden group">
+                        <div
+                            class="absolute right-0 top-0 w-24 h-24 bg-gold/5 rounded-bl-full group-hover:scale-110 transition-transform">
+                        </div>
+                        <p class="text-gray-400 text-sm font-medium uppercase tracking-wider mb-2">Pending Orders</p>
+                        <h3 class="text-4xl font-serif text-white" id="stat-pending">0</h3>
+                        <p class="text-xs text-yellow-400 mt-2"><i class="fa-solid fa-clock mr-1"></i> Awaiting
+                            preparation</p>
+                    </div>
+                </div>
+
+                <h3 class="text-2xl font-serif text-white mb-6">Recent Activity</h3>
+                <div class="bg-darkcard rounded-xl border border-gold/10 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left" id="recent-activity-table">
+                            <thead class="bg-darker text-gray-400 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Order ID</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Customer</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Status</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800 text-right">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800 text-sm">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="tab-orders" class="tab-pane hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-serif text-white">Order Management</h2>
+                    <button onclick="renderOrders()" class="text-gold hover:text-white transition-colors"><i
+                            class="fa-solid fa-rotate-right mr-2"></i>Refresh</button>
+                </div>
+
+                <div class="bg-darkcard rounded-xl border border-gold/10 overflow-hidden shadow-2xl">
+                    <div class="overflow-x-auto min-h-[500px]">
+                        <table class="w-full text-left whitespace-nowrap" id="full-orders-table">
+                            <thead class="bg-darker text-gray-400 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800 w-24">Order ID</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Customer</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Items</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800">Date/Time</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800 text-right">Total</th>
+                                    <th class="px-6 py-4 font-medium border-b border-gray-800 text-center w-48">Status
+                                        Update</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800 text-sm">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Tab -->
+            <div id="tab-inventory" class="tab-pane hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+                    <h2 class="text-3xl font-serif text-white">Menu & Inventory</h2>
+                    <button onclick="openMenuModal()"
+                        class="btn-primary px-4 py-2 rounded text-sm uppercase tracking-wider"><i
+                            class="fa-solid fa-plus mr-2"></i>Add Item</button>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="xl:col-span-2">
+                        <div class="bg-darkcard rounded-xl border border-gold/10 overflow-hidden shadow-2xl">
+                            <div class="overflow-x-auto min-h-[500px]">
+                                <table class="w-full text-left whitespace-nowrap" id="inventory-table">
+                                    <thead class="bg-darker text-gray-400 text-xs uppercase tracking-wider">
+                                        <tr>
+                                            <th class="px-6 py-4 font-medium border-b border-gray-800">Item Name &
+                                                Category</th>
+                                            <th class="px-6 py-4 font-medium border-b border-gray-800 text-right">Price
+                                            </th>
+                                            <th class="px-6 py-4 font-medium border-b border-gray-800 text-center">
+                                                Status</th>
+                                            <th class="px-6 py-4 font-medium border-b border-gray-800 text-right">
+                                                Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-800 text-sm">
+                                        <!-- Populated by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="xl:col-span-1">
+                        <div class="bg-darkcard rounded-xl border border-gold/10 p-6 sticky top-6">
+                            <h3 class="font-serif text-xl text-white mb-6 border-b border-gray-800 pb-4"
+                                id="modal-title">Add Menu Item</h3>
+                            <form id="menu-form" onsubmit="saveMenuItem(event)" class="space-y-4">
+                                <input type="hidden" id="item-id">
+                                <div>
+                                    <label class="block text-xs uppercase text-gray-500 mb-1">Item Name</label>
+                                    <input type="text" id="item-name" required
+                                        class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs uppercase text-gray-500 mb-1">Category</label>
+                                        <select id="item-category" required
+                                            class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold appearance-none">
+                                            <option value="Appetizers">Appetizers</option>
+                                            <option value="Main Course">Main Course</option>
+                                            <option value="Desserts">Desserts</option>
+                                            <option value="Beverages">Beverages</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs uppercase text-gray-500 mb-1">Price (Rs.)</label>
+                                        <input type="number" id="item-price" min="0" step="0.01" required
+                                            class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase text-gray-500 mb-1">Description</label>
+                                    <textarea id="item-description" rows="3" required
+                                        class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold resize-none"></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase text-gray-500 mb-1">Item Image (Upload or
+                                        URL)</label>
+                                    <div class="flex flex-col gap-3">
+                                        <input type="file" id="item-image-file" accept="image/*"
+                                            class="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20 custom-file-input">
+                                        <span class="text-xs text-gray-600 text-center uppercase tracking-widest">- OR
+                                            -</span>
+                                        <input type="text" id="item-image-url" placeholder="Paste image URL here..."
+                                            class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase text-gray-500 mb-1">Stock Status</label>
+                                    <select id="item-status"
+                                        class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold appearance-none">
+                                        <option value="Available">Available</option>
+                                        <option value="Out of Stock">Out of Stock</option>
+                                    </select>
+                                </div>
+
+                                <div class="pt-4 flex gap-3">
+                                    <button type="submit" class="flex-1 btn-primary py-2 rounded text-sm font-medium"
+                                        id="submit-btn">Save Item</button>
+                                    <button type="button" onclick="resetForm()"
+                                        class="px-4 py-2 border border-gray-700 text-gray-400 hover:text-white rounded text-sm transition-colors">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Events Tab -->
+            <div id="tab-events" class="tab-pane hidden">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-serif text-white">Manage Events</h2>
+                    <p class="text-gray-400 mt-2">Update the event poster or video displayed on the Menu page.</p>
+                </div>
+
+                <div class="bg-darkcard rounded-xl border border-gold/10 p-6 md:p-8 shadow-2xl max-w-3xl">
+                    <form id="event-form" onsubmit="saveEventData(event)" class="space-y-6">
+
+                        <!-- Toggle Switch -->
+                        <div class="flex items-center justify-between bg-darker p-4 rounded-lg border border-gray-800">
+                            <div>
+                                <h3 class="text-white font-medium">Event Banner Display</h3>
+                                <p class="text-xs text-gray-500">Enable or disable the event banner from the menu page.
+                                </p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="event-toggle" class="sr-only peer">
+                                <div
+                                    class="w-14 h-7 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-gold">
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Media Type Selection -->
+                        <div>
+                            <label class="block text-xs uppercase text-gray-500 mb-2">Media Type</label>
+                            <div class="flex gap-4">
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="radio" name="mediaType" value="image" class="hidden peer" checked
+                                        onchange="toggleMediaInput()">
+                                    <div
+                                        class="px-4 py-2 bg-darker border border-gray-800 rounded peer-checked:border-gold peer-checked:text-gold text-gray-400 transition-colors">
+                                        <i class="fa-solid fa-image mr-2"></i> Image Poster
+                                    </div>
+                                </label>
+                                <label class="flex items-center cursor-pointer group">
+                                    <input type="radio" name="mediaType" value="video" class="hidden peer"
+                                        onchange="toggleMediaInput()">
+                                    <div
+                                        class="px-4 py-2 bg-darker border border-gray-800 rounded peer-checked:border-gold peer-checked:text-gold text-gray-400 transition-colors">
+                                        <i class="fa-solid fa-video mr-2"></i> Video URL
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Image File Upload / URL -->
+                        <div id="image-input-container">
+                            <label class="block text-xs uppercase text-gray-500 mb-1">Image Poster URL (or Base64 format
+                                via Upload)</label>
+                            <div class="flex flex-col gap-3">
+                                <input type="file" id="event-image-file" accept="image/*"
+                                    class="text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20 custom-file-input">
+                                <span class="text-xs text-gray-600 text-center uppercase tracking-widest">- OR -</span>
+                                <input type="text" id="event-image-url" placeholder="Paste image URL here..."
+                                    class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+
+                        <!-- Video URL -->
+                        <div id="video-input-container" class="hidden">
+                            <label class="block text-xs uppercase text-gray-500 mb-1">Video Source URL (YouTube Embed
+                                format or Direct MP4)</label>
+                            <input type="text" id="event-video-url" placeholder="e.g. https://www.youtube.com/embed/..."
+                                class="w-full bg-darker border border-gray-800 rounded py-2 px-3 text-white focus:outline-none focus:border-gold">
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full btn-primary py-3 rounded text-sm font-medium uppercase tracking-widest hover:shadow-lg hover:shadow-gold/20 transition-all"><i
+                                    class="fa-solid fa-save mr-2"></i> Save Event Settings</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+
+</html>

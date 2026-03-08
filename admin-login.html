@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Center | LIYO</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#d4af37',
+                        dark: '#0d0d0d',
+                        darker: '#050505',
+                        darkcard: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-gray-300 antialiased h-screen flex items-center justify-center overflow-hidden relative">
+
+    <!-- Background Decoration -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gold/5 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div class="w-full max-w-md p-8 relative z-10 slide-up">
+        <div class="text-center mb-10">
+            <a href="index.html"
+                class="font-serif text-4xl font-bold tracking-widest text-gold italic hover-gold">LIYO</a>
+            <p class="text-gray-500 uppercase tracking-[0.2em] text-xs mt-3">Seller Center</p>
+        </div>
+
+        <div class="bg-darkcard border border-gold/10 rounded-xl p-8 shadow-2xl backdrop-blur-sm">
+            <h2 class="text-2xl font-serif text-white mb-6 text-center">Secure Login</h2>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-6">
+                <div id="error-msg" class="text-red-500 text-sm hidden text-center bg-red-500/10 py-2 rounded">
+                    Invalid credentials.
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Username</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-4 text-gray-500"></i>
+                        <input type="text" id="username" required
+                            class="w-full bg-darker border border-gray-800 focus:border-gold rounded py-3 pl-10 pr-3 text-white placeholder-gray-600 focus:outline-none transition-colors"
+                            placeholder="admin">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-gray-500 mb-2">Password</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3 top-4 text-gray-500"></i>
+                        <input type="password" id="password" required
+                            class="w-full bg-darker border border-gray-800 focus:border-gold rounded py-3 pl-10 pr-3 text-white placeholder-gray-600 focus:outline-none transition-colors"
+                            placeholder="••••••">
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full btn-primary py-3 rounded text-sm uppercase tracking-widest mt-4 font-semibold shadow-lg">Authenticate
+                    <i class="fa-solid fa-arrow-right ml-2 text-xs"></i></button>
+            </form>
+
+            <div class="mt-8 text-center">
+                <a href="index.html"
+                    class="text-gray-500 hover:text-gold text-sm transition-colors border-b border-gray-700 hover:border-gold pb-1"><i
+                        class="fa-solid fa-reply mr-2"></i>Return to Website</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            if (u === 'admin' && p === 'liyo123') {
+                sessionStorage.setItem('liyo_admin_auth', 'true');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                const err = document.getElementById('error-msg');
+                err.classList.remove('hidden');
+
+                // Shake effect
+                const form = document.querySelector('.bg-darkcard');
+                form.style.transform = 'translateX(-10px)';
+                setTimeout(() => form.style.transform = 'translateX(10px)', 100);
+                setTimeout(() => form.style.transform = 'translateX(-10px)', 200);
+                setTimeout(() => form.style.transform = 'translateX(0)', 300);
+            }
+        }
+    </script>
+</body>
+
+</html>

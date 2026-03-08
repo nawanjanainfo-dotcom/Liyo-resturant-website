@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIYO Restaurant | Fine Dining Experience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#d4af37',
+                        dark: '#0d0d0d',
+                        darker: '#050505',
+                        darkcard: '#1a1a1a',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-gray-300 antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0">
+                    <a href="index.html" class="font-serif text-2xl font-bold tracking-widest text-gold italic">LIYO</a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html"
+                            class="text-gold bg-gold/10 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="menu.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Menu</a>
+                        <a href="contact.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        <a href="admin-login.html"
+                            class="hover:text-gold px-3 py-2 rounded-md text-sm font-medium transition-colors"><i
+                                class="fa-solid fa-lock text-xs mr-1"></i> Admin</a>
+                    </div>
+                </div>
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gold focus:outline-none"
+                        aria-controls="mobile-menu" aria-expanded="false"
+                        onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden bg-darker border-b border-gold/20" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-gold block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="menu.html" class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Menu</a>
+                <a href="contact.html"
+                    class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+                <a href="admin-login.html"
+                    class="hover:text-gold block px-3 py-2 rounded-md text-base font-medium">Admin</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974&auto=format&fit=crop"
+                class="w-full h-full object-cover opacity-30 select-none" alt="Restaurant Interior">
+            <div class="absolute inset-0 bg-gradient-to-b from-dark/60 via-dark/40 to-dark"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto slide-up">
+            <p class="text-gold tracking-[0.3em] text-sm uppercase font-semibold mb-4">A Taste of Luxury</p>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6 drop-shadow-lg">LIYO Restaurant</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">Experience culinary
+                excellence in an atmosphere of unparalleled elegance. Where every dish is a masterpiece and every moment
+                is unforgettable.</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html#reservation"
+                    class="btn-primary px-8 py-4 rounded uppercase tracking-wider text-sm shadow-xl">Book Now</a>
+                <a href="menu.html"
+                    class="btn-outline px-8 py-4 rounded uppercase tracking-wider text-sm bg-transparent">View Menu</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="py-24 bg-darker relative border-t border-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-serif text-white mb-4"><span class="text-gold italic">The</span>
+                    Experience</h2>
+                <div class="h-1 w-20 bg-gold mx-auto rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div
+                    class="bg-darkcard p-10 rounded-lg text-center border border-white/5 hover:border-gold/30 transition-all duration-500 group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-utensils text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Master Chefs</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Our internationally awarded culinary
+                        team crafts exquisite dishes using only the finest seasonal ingredients sourced globally.</p>
+                </div>
+
+                <div
+                    class="bg-darkcard p-10 rounded-lg text-center border border-white/5 hover:border-gold/30 transition-all duration-500 group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-martini-glass-citrus text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Signature Drinks</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Discover our curated selection of
+                        vintage wines and handcrafted cocktails prepared by expert mixologists.</p>
+                </div>
+
+                <div
+                    class="bg-darkcard p-10 rounded-lg text-center border border-white/5 hover:border-gold/30 transition-all duration-500 group">
+                    <div
+                        class="w-16 h-16 mx-auto bg-darker rounded-full flex items-center justify-center border border-gold/20 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-gem text-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif text-white mb-3">Luxury Ambience</h3>
+                    <p class="text-gray-400 font-light text-sm leading-relaxed">Dine in our meticulously designed
+                        environment featuring bespoke lighting, velvet seating, and smooth jazz notes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-16 pb-8 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div>
+                    <h3 class="font-serif text-2xl text-gold mb-4 italic">LIYO</h3>
+                    <p class="text-gray-400 text-sm mb-4 max-w-xs">An exclusive dining destination redefining modern
+                        luxury cuisine.</p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold transition-colors"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold transition-colors"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center text-gray-400 hover:text-gold hover:border-gold transition-colors"><i
+                                class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start"><i class="fa-solid fa-location-dot mt-1 mr-3 text-gold"></i> 123
+                            Luxury Avenue, Beverly Hills, CA 90210</li>
+                        <li class="flex items-center"><i class="fa-solid fa-phone mr-3 text-gold"></i> +1 (555) 123-4567
+                        </li>
+                        <li class="flex items-center"><i class="fa-solid fa-envelope mr-3 text-gold"></i>
+                            reservations@liyorestaurant.com</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-4">Opening Hours</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Mon - Thu</span> <span>5:00
+                                PM - 11:00 PM</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Fri - Sat</span> <span>5:00
+                                PM - 1:00 AM</span></li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2"><span>Sunday</span> <span>4:00 PM
+                                - 10:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center border-t border-gray-800 pt-8 text-sm text-gray-500">
+                <p>&copy; 2026 LIYO Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94788845041?text=Hi%20LIYO%20Restaurant,%20I%20would%20like%20to%20place%20an%20order."
+        target="_blank"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#1ebe57] transition-all duration-300 z-50 hover:scale-110 hover:shadow-[#25D366]/40">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="assets/js/db.js"></script>
+</body>
+
+</html>
